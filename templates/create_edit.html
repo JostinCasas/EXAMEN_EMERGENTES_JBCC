@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Post{% endblock %}
+{% block content %}
+<h2>{{ action }} Post</h2>
+<form method="post">
+    <label for="title">Título</label>
+    <input type="text" id="title" name="title" value="{{ post['title'] if post else '' }}" placeholder="Ingresa el título del post" required>
+
+    <label for="content">Contenido</label>
+    <textarea id="content" name="content" placeholder="Escribe el contenido de tu post aquí..." required>{{ post['content'] if post else '' }}</textarea>
+
+    <input type="submit" value="{{ action }}">
+</form>
+{% endblock %}
